@@ -4,15 +4,15 @@ https://console.cloud.google.com/getting-started
 https://www.facebook.com/groups/cloudswmoding/
 
 ### MAS day01
-== docker-image 만들기 ... 내 program 을 docker 로 만들기 ...
-== event-dirven program 만들기 ... 
-== MVVM ..
-== DDD : Domain Drive Development 
-== isto
-== sidecar ... pod
+ docker-image 만들기 ... 내 program 을 docker 로 만들기 ...
+ event-dirven program 만들기 ... 
+ MVVM ..
+ DDD : Domain Drive Development 
+ isto
+ sidecar ... pod
 
-== heam, heam-chart
-== 
+ heam, heam-chart
+ 
 
 
 
