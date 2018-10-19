@@ -1,3 +1,4 @@
+ <p>
  1005  git clone https://github.com/cloudyuga/rsvpapp.git
  1006  cd rsvpapp/
  1007  ls
@@ -26,3 +27,4 @@
  1033  docker build -t gcr.io/uengine-istio-test/rsvp:v2 .
  1034  docker push gcr.io/uengine-istio-test/rsvp:v2
  1035  kubectl set image deploy/rsvp rsvp=gcr.io/uengine-istio-test/rsvp:v2
+</p>
