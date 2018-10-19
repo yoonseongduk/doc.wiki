@@ -3,6 +3,148 @@
 https://console.cloud.google.com/getting-started
 https://www.facebook.com/groups/cloudswmoding/
 
+### MAS day01
+== docker-image 만들기 ... 내 program 을 docker 로 만들기 ...
+== event-dirven program 만들기 ... 
+== MVVM ..
+== DDD : Domain Drive Development 
+== isto
+== sidecar ... pod
+
+== heam, heam-chart
+== 
+
+
+
+
+MONGODB_PORT_27017_TCP=tcp://10.11.249.53:27017
+MONGODB_SERVICE_HOST=10.11.249.53
+MONGODB_SERVICE_PORT=27017
+MONGODB_PORT=tcp://10.11.249.53:27017
+MONGODB_PORT_27017_TCP_ADDR=10.11.249.53
+MONGODB_PORT_27017_TCP_PORT=27017
+MONGODB_PORT_27017_TCP_PROTO=tcp
+
+
+
+https://console.cloud.google.com/getting-started
+https://www.facebook.com/groups/cloudswmoding/
+
+
+dlink-BA58-5G  / (loTclassB)  / kosta6006 
+
+장진영 facebook 참조 
+
+
+
+https://microservices.io/
+https://microservices.io/patterns/
+
+https://www.facebook.com/groups/cloudswmoding/
+https://start.spring.io/
+https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki?fbclid=IwAR3RJ1PcOsUqTt-2YLMflS78AoaB39g86wWORVZuFaIrGjw47BfLEZivUFM
+https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA?fbclid=IwAR3aNu_hWQy0TnLoqZsjC-Jt5vAL6rEnJzdllIjRkkJs5VSK_E6fuf5cbJo
+
+https://start.spring.io/
+zip-file 만들기 ... msa-sample.zip
+web,h2,jpa
+
+
+
+google - docker
+login - upload (msa-sample.zip)
+
+mvn spring-boot:run
+
+
+Gearing up the MSA
+https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA
+http://spring.io/projects/spring-cloud/
+
+o zuul - gateway
+o eureka - registry
+
+
+IntelliJ-IDEA ... MVN(maven)
+
+(Httpie-설치) 
+command 창에서 http 를 실행... 
+
+
+vue.js ... 
+
+
+http://iam.pas-mini.io  
+cloud.pas-mini.io/#/dashboard   (test@test.com / test1234 )
+http://gitlab.pas-mini.io/users/sanaloveyou/projects
+http://gitlab.pas-mini.io/test/g-customer
+
+
+
+https://github.com/uengine-oss/msa-tutorial-class-management-monolith.git
+
+
+docker build -t sdyoon/class-managent:v1 .
+mvn -B 
+docker run  sdyoon/class-managent:v1
+
+
+GCR 에 등록하기 ... 
+docker build -t gcr.io/sdyoon-001/class-management:v1 .
+docker push gcr.io/sdyoon-001/class-management:v1
+
+
+engress, isto .. 
+
+yum ... 
+- 복수의 개념으로 이해함... 
+
+ex: 복수
+containers: 
+- name: nginx
+- name: web
+- name: was
+
+ex: 단수
+containers:
+  name: nginx
+
+---------------------------------------------
+kubectl get pods
+nano nginx-deployment.yaml
+---------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+---------------------------------------------
+
+gcloud container clusters get-credentials standard-cluster-1 --zone us-central1-a --project sdyoon-001
+
+
+
+kubectl delete service,deploy,pod --all
+
+
+
+
+
 ### MAS day02
  1005  git clone https://github.com/cloudyuga/rsvpapp.git
  1006  cd rsvpapp/
