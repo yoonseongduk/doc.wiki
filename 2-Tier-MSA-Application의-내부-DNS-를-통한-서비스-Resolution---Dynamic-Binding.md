@@ -1,3 +1,4 @@
+# 2 Tier MSA Application의 내부 DNS 를 통한 서비스 Resolution   Dynamic Binding
 nano rsvp.py
   client = MongoClient('mongodb.default.svc.cluster.local', 27017) ===>  로 변경
 
