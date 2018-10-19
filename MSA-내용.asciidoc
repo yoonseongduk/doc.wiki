@@ -184,3 +184,14 @@ kubectl delete service,deploy,pod --all
 
 
 참조 URL: https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Istio-%EC%8B%A4%EC%8A%B5-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8
+
+cd customer/java/springboot
+mvn package -B
+docker build -t gcr.io/sdyoon-001/customer:v1 .
+docker push gcr.io/sdyoon-001/customer:v1
+docker images | grep customer
+
+
+  Deployment.yml -- 수정... sdyoon-001, 시간수정 
+kubectl apply -f <(istioctl kube-inject -f ../../kubernetes/Deployment.yml)
+kubectl create -f ../../kubernetes/Service.yml
