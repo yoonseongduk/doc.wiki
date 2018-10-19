@@ -1,1 +1,0 @@
-https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Istio-%EC%8B%A4%EC%8A%B5-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8
