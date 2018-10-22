@@ -6,9 +6,13 @@
 
 02) kubectl expose deploy/myweb --type=LoadBalancer --port=80
                                    ## SERVICE 를 만듦 ##
+
 =>  kubectl get pod -n default     ## myweb pod 확인 ## 
+
 =>  kubectl get deploy -n default  ## myweb deploy 확인 ## 
+
 =>  kubectl get service -n default ## myweb service 확인 ##
+
 =>  kubectl exec -it myweb-999d5fcbc-mqfrd /bin/bash ## myweb docker connect ## 
 
 
