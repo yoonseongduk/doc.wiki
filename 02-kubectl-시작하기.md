@@ -5,4 +5,6 @@
 =>  kubectl get pod -n default  ## myweb 확인 ## <br>
 =>  kubectl exec -it myweb-999d5fcbc-mqfrd /bin/bash ## myweb connect ## <br>
 
+02) 
+
 02) kubectl get pod/ngx-66857c67b5-gmjh7 -o yaml 
