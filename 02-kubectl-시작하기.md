@@ -16,4 +16,8 @@
 =>  kubectl exec -it myweb-999d5fcbc-mqfrd /bin/bash ## myweb docker connect ## 
 
 
-02) kubectl get pod/ngx-66857c67b5-gmjh7 -o yaml 
+03) get pod,deploy,service > yaml 
+=> kubectl get pod/ngx-66857c67b5-gmjh7 -o yaml > myweb_pod.yaml
+=> kubectl get deploy/myweb -o yaml > myweb_deploy.yaml
+=> kubectl get service/myweb -o yaml > myweb_service.yaml
+
