@@ -17,7 +17,10 @@
 
 
 03) get pod,deploy,service > yaml 
+
 => kubectl get pod/ngx-66857c67b5-gmjh7 -o yaml > myweb_pod.yaml
+
 => kubectl get deploy/myweb -o yaml > myweb_deploy.yaml
+
 => kubectl get service/myweb -o yaml > myweb_service.yaml
 
