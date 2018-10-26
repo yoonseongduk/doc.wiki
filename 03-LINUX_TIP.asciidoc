@@ -8,7 +8,7 @@ CLI examples
 
 
 ## github-mywiki search 
-o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
+ o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
 
 
 ## github new project 만들기 ##
