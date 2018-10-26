@@ -23,7 +23,6 @@ o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
  step5) git add  initial/ 
 
  step6) git commit -m 'commit commant' 
-
         git config --global user.name 'yoonseongduk'
         git config --global user.mail 'yoonseongduk@gmail.com'
 
