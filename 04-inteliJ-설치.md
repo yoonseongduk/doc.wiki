@@ -8,6 +8,7 @@ o 필수 설치 SW
 - java SDK ... java 10 이하 version 설치... 
 
 o java관련 환경변수 설정
+
 JAVA_HOME
 PATH=%JAVA_HOME%\bin
 classpath=%classpath%;.
