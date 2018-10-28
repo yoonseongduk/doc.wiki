@@ -6,6 +6,7 @@
                                    ## POD, DEPLOY 까지 만들어짐 ##
 
 02) kubectl expose deploy/myweb --type=LoadBalancer --port=80
+
                                     ## SERVICE 를 만듦 ##
  =>  kubectl get pod -n default     ## myweb pod 확인 ## 
  =>  kubectl get deploy -n default  ## myweb deploy 확인 ## 
@@ -14,6 +15,7 @@
 
 
 03) get pod,deploy,service > yaml 
+
  => kubectl get pod/ngx-66857c67b5-gmjh7 -o yaml > myweb_pod.yaml
  => kubectl get deploy/myweb -o yaml > myweb_deploy.yaml
  => kubectl get service/myweb -o yaml > myweb_service.yaml
