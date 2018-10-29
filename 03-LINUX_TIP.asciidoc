@@ -28,3 +28,27 @@ CLI examples
 
  step7) git push -u origin master
 
+## GPT  
+
+   GPT = GUID Partition Table (2TB 이상의 file)
+   Boot-volume 이 GPT 이면 UEFI mode 로 boot-mode 를 변경하여야 한다. 
+   GUID - Globally Unique IDentifier
+   UUID - Universally Unique IDentifier (서로 동의어로 간주함 GUID = UUID )
+
+   MBR : GPT = fdisk : gdisk 
+
+### GPT partition 생성 
+
+   # parted /dev/sdb
+   # print
+   => Partition Table: msdos
+   # mklabel gpt 
+   # print 
+   => Partition Table: gpt  
+   # quit
+
+   # fdisk -l /dev/sdb  
+   => WARNING: GPT (GUID Partition Table) detected on '/dev/sdb' ! The util fdisk doesn't support GPT, Use GNU parted ..
+
+
+    
