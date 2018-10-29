@@ -83,13 +83,13 @@ zero copy 1GB
   dd if=/dev/zero of=/app_data/testfile.txt bs=1025K count=1024    ## 1 GB ##
 
 
-ascii <-> ebcdic convert
+ascii < -- > ebcdic convert
 
   dd if=textfile.ebcdic of=textfile.ascii conv=ascii  ## from EBCDIC to ASCII ##
   dd if=textfile.ascii of=textfile.ebcdic conv=ebcdic ## from ASCII to EBCDIC ##
 
 
-upper case <-> lower case
+upper case < -- > lower case
 
   dd if=~/file10 of=~/file20 conv=ucase  ## upper case ##
   dd if=~/file20 of=~/file30 conv=lcase  ## lower case ## 
