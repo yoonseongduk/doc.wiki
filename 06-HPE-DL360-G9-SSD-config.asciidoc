@@ -1,5 +1,7 @@
 ## ILO 
-
+ 
+ [ iLO - console 화면에서 F10 click (IntelligentProvisioning) ]
+ GUI 화면으로 들어옴
  step-01) F10: Intelligent Provisioning
  step-02) select [ Configure and Install | [o] Perform Maintenance ] 
           sub-select [ HPE SmartStorageAdministrator(SSA) ] 
@@ -11,7 +13,8 @@
                      Stats확인: ArraryDetails, LigicalDrives, PhysicalDrives, DevicePath
  Step-04) [좌메뉴] Controller Devices -> LogicalDevices  -> LogicalDrive1(RAID1+0) 확인
                      
- [참조URL] https://www.youtube.com/watch?v=f65fqd0ArsM
+ [참조URL] 01 https://www.youtube.com/watch?v=f65fqd0ArsM
+           02 https://www.youtube.com/watch?v=a_9ro0kNJZo
 
           
  
