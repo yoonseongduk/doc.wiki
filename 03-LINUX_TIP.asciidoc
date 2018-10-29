@@ -49,6 +49,7 @@ CLI examples
 
    # fdisk -l /dev/sdb  
    => WARNING: GPT (GUID Partition Table) detected on '/dev/sdb' ! The util fdisk doesn't support GPT, Use GNU parted ..
+   => WARNING: fdisk GPT support is currently new, and therefore in an experimental phase. Use at your own discretion.; Welcome to fdisk (util-linux 2.23.2).
 
 
     
