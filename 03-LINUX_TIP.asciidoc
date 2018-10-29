@@ -27,6 +27,18 @@ CLI examples
         git config --global user.mail 'yoonseongduk@gmail.com'
 
  step7) git push -u origin master
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
 
 ## GPT  
 
