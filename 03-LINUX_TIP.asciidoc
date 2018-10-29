@@ -39,6 +39,18 @@ CLI examples
  a
  a
  a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+ a
+
 
 ## GPT  
 
