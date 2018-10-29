@@ -27,125 +27,124 @@ https://www.facebook.com/groups/cloudswmoding/
 
 
 
-https://console.cloud.google.com/getting-started
-https://www.facebook.com/groups/cloudswmoding/
+ https://console.cloud.google.com/getting-started
+ https://www.facebook.com/groups/cloudswmoding/
 
 
-dlink-BA58-5G  / (loTclassB)  / kosta6006 
+ dlink-BA58-5G  / (loTclassB)  / kosta6006 
 
-장진영 facebook 참조 
+ 장진영 facebook 참조 
+ https://microservices.io/
+ https://microservices.io/patterns/
+ https://www.facebook.com/groups/cloudswmoding/
+ https://start.spring.io/
+ https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki?fbclid=IwAR3RJ1PcOsUqTt-2YLMflS78AoaB39g86wWORVZuFaIrGjw47BfLEZivUFM
+ https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA?fbclid=IwAR3aNu_hWQy0TnLoqZsjC-Jt5vAL6rEnJzdllIjRkkJs5VSK_E6fuf5cbJo
 
-
-
-https://microservices.io/
-https://microservices.io/patterns/
-
-https://www.facebook.com/groups/cloudswmoding/
-https://start.spring.io/
-https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki?fbclid=IwAR3RJ1PcOsUqTt-2YLMflS78AoaB39g86wWORVZuFaIrGjw47BfLEZivUFM
-https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA?fbclid=IwAR3aNu_hWQy0TnLoqZsjC-Jt5vAL6rEnJzdllIjRkkJs5VSK_E6fuf5cbJo
-
-https://start.spring.io/
-zip-file 만들기 ... msa-sample.zip
-web,h2,jpa
+ https://start.spring.io/
+ zip-file 만들기 ... msa-sample.zip
+ web,h2,jpa
 
 
 
-google - docker
-login - upload (msa-sample.zip)
+ google - docker
+ login - upload (msa-sample.zip)
 
-mvn spring-boot:run
+ mvn spring-boot:run
 
 
 Gearing up the MSA
-https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA
-http://spring.io/projects/spring-cloud/
 
-o zuul - gateway
-o eureka - registry
+ https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Gearing-up-the-MSA
+ http://spring.io/projects/spring-cloud/
 
-
-IntelliJ-IDEA ... MVN(maven)
-
-(Httpie-설치) 
-command 창에서 http 를 실행... 
+ o zuul - gateway
+ o eureka - registry
 
 
-vue.js ... 
+ IntelliJ-IDEA ... MVN(maven)
+
+ (Httpie-설치) 
+ command 창에서 http 를 실행... 
 
 
-http://iam.pas-mini.io  
-cloud.pas-mini.io/#/dashboard   (test@test.com / test1234 )
-http://gitlab.pas-mini.io/users/sanaloveyou/projects
-http://gitlab.pas-mini.io/test/g-customer
+ vue.js ... 
+
+
+ http://iam.pas-mini.io  
+ cloud.pas-mini.io/#/dashboard   (test@test.com / test1234 )
+ http://gitlab.pas-mini.io/users/sanaloveyou/projects
+ http://gitlab.pas-mini.io/test/g-customer
 
 
 
-https://github.com/uengine-oss/msa-tutorial-class-management-monolith.git
+ https://github.com/uengine-oss/msa-tutorial-class-management-monolith.git
 
 
-docker build -t sdyoon/class-managent:v1 .
-mvn -B 
-docker run  sdyoon/class-managent:v1
+ docker build -t sdyoon/class-managent:v1 .
+ mvn -B 
+ docker run  sdyoon/class-managent:v1
 
 
 GCR 에 등록하기 ... 
-docker build -t gcr.io/sdyoon-001/class-management:v1 .
-docker push gcr.io/sdyoon-001/class-management:v1
+
+ docker build -t gcr.io/sdyoon-001/class-management:v1 .
+ docker push gcr.io/sdyoon-001/class-management:v1
 
 
-engress, isto .. 
+ engress, isto .. 
 
 yum ... 
-- 복수의 개념으로 이해함... 
+ '-' :  복수의 개념으로 이해함... 
 
-ex: 복수
-containers: 
-- name: nginx
-- name: web
-- name: was
+ ex: 복수
+ containers: 
+ - name: nginx
+ - name: web
+ - name: was
 
-ex: 단수
-containers:
-  name: nginx
+ ex: 단수
+ containers:
+   name: nginx
 
----------------------------------------------
-kubectl get pods
-nano nginx-deployment.yaml
----------------------------------------------
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-  labels:
-    app: nginx
-spec:
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:1.7.9
-        ports:
-        - containerPort: 80
----------------------------------------------
+ ---------------------------------------------
+ kubectl get pods
+ nano nginx-deployment.yaml
+ ---------------------------------------------
+ apiVersion: apps/v1
+ kind: Deployment
+ metadata:
+   name: nginx-deployment
+   labels:
+     app: nginx
+ spec:
+   selector:
+     matchLabels:
+       app: nginx
+   template:
+     metadata:
+       labels:
+         app: nginx
+     spec:
+       containers:
+       - name: nginx
+         image: nginx:1.7.9
+         ports:
+         - containerPort: 80
+ ---------------------------------------------
 
-gcloud container clusters get-credentials standard-cluster-1 --zone us-central1-a --project sdyoon-001
+ gcloud container clusters get-credentials standard-cluster-1 --zone us-central1-a --project sdyoon-001
 
 
 
-kubectl delete service,deploy,pod --all
+ kubectl delete service,deploy,pod --all
 
 
 
 
 
 ### MSA day02
+
  1005  git clone https://github.com/cloudyuga/rsvpapp.git
  1006  cd rsvpapp/
  1007  ls
@@ -177,21 +176,21 @@ kubectl delete service,deploy,pod --all
 
 ### istio
 
-1 .improved routing & deployment strategy
-  - ingress /egress gateway
-  - canary deploy : 특정 유저의 신상,지역,권한접근 단말에 따른 다른 버전의 노출
-  - AB Testing /Shadow Deploy : 신규버전의 오류 노출 없는 실질적 테스트
+ 1 .improved routing & deployment strategy
+   - ingress /egress gateway
+   - canary deploy : 특정 유저의 신상,지역,권한접근 단말에 따른 다른 버전의 노출
+   - AB Testing /Shadow Deploy : 신규버전의 오류 노출 없는 실질적 테스트
 
-참조 URL: https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Istio-%EC%8B%A4%EC%8A%B5-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8
+ 참조 URL: https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Istio-%EC%8B%A4%EC%8A%B5-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8
 
-cd customer/java/springboot
-mvn package -B
-docker build -t gcr.io/sdyoon-001/customer:v1 .
-docker push gcr.io/sdyoon-001/customer:v1
-docker images | grep customer
+ cd customer/java/springboot
+ mvn package -B
+ docker build -t gcr.io/sdyoon-001/customer:v1 .
+ docker push gcr.io/sdyoon-001/customer:v1
+ docker images | grep customer
 
 
   Deployment.yml -- 수정... sdyoon-001, 시간수정 
-kubectl apply -f <(istioctl kube-inject -f ../../kubernetes/Deployment.yml)
-kubectl create -f ../../kubernetes/Service.yml
+ kubectl apply -f <(istioctl kube-inject -f ../../kubernetes/Deployment.yml)
+ kubectl create -f ../../kubernetes/Service.yml
 
