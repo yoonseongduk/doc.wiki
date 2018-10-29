@@ -8,3 +8,6 @@
 
    nmap.exe 설치후 실행시 error 발생 ( msvcp120.dll not found, )
    => nmap directory 에 vcredist_x86.exe 실행 ...
+
+   nmap.exe 설치후 실행시 error 발생 ( WARNING: Could not import all necessary Npcap functions ) 
+   => 상기 error 는 무시해도 됨
