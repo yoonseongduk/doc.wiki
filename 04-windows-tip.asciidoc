@@ -5,6 +5,7 @@
 
    download : https://nmap.org/install/ 
    or google driver - util 
+   => link : https://drive.google.com/file/d/1PKNEhAdOlEvd6nX6uGyNzIcuEBAJkh74/view?usp=sharing 
 
    nmap.exe 설치후 실행시 error 발생 ( msvcp120.dll not found, )
    => nmap directory 에 vcredist_x86.exe 실행 ...
