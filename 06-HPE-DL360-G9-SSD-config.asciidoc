@@ -19,3 +19,6 @@
 
           
 image::https://github.com/yoonseongduk/doc/blob/master/image/2018-10-29_144643.jpg[HPE DL360 G9 - ILO 접속]
+image::https://github.com/yoonseongduk/doc/blob/master/image/2018-10-29_144753.jpg
+image::https://github.com/yoonseongduk/doc/blob/master/image/2018-10-29_144819.jpg
+image::https://github.com/yoonseongduk/doc/blob/master/image/2018-10-29_144839.jpg
