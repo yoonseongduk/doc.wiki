@@ -1,2 +1,10 @@
 ##  화면녹화 
-   <윈도우> + G 
+   <윈도우> + <alt> + G 
+
+## nmap install
+
+   download : https://nmap.org/install/ 
+   or google driver - util 
+
+   nmap.exe 설치후 실행시 error 발생 ( msvcp120.dll not found, )
+   => nmap directory 에 vcredist_x86.exe 실행 ...
