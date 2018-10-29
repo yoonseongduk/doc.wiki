@@ -3,7 +3,7 @@
 https://console.cloud.google.com/getting-started
 https://www.facebook.com/groups/cloudswmoding/
 
-### MAS day01
+### MSA day01
  docker-image 만들기 ... 내 program 을 docker 로 만들기 ...
  event-dirven program 만들기 ... 
  MVVM ..
@@ -145,7 +145,7 @@ kubectl delete service,deploy,pod --all
 
 
 
-### MAS day02
+### MSA day02
  1005  git clone https://github.com/cloudyuga/rsvpapp.git
  1006  cd rsvpapp/
  1007  ls
