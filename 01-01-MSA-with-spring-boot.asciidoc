@@ -1,0 +1,16 @@
+## sekeleton project 만들기 
+
+### 01 https://start.spring.io/ - web,jpa,h2
+ ==> com.myproj / demo01
+ ==> download: demo01.tar 
+
+image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo01.png[그림01] 
+
+### 02 source update 
+ ==> com.myproj / demo01
+ ==> 
+
+
+### 02 mvrn spring-boot:run 
+ ==> c:\my_project\demo01\demo01>mvnw spring-boot:run -Dserver-port:8080
+ 
