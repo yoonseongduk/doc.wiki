@@ -16,11 +16,13 @@ image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo03.png[�
 ### 03 source update 
  ==> com.myproj / demo01
  ==> 필요없음 ... 단지 inteliJ 에 project import 후 Error 메시지만 double click 하여 처리... 자동 Fix 됨
-image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo04.png[그림01]
+
+image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo04.png[그림03]
 
 ### 04 WEB 확인
  ==> http://127.0.0.1:8080/
-image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo05.png[그림02]
+
+image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo05.png[그림04]
 
 
 
