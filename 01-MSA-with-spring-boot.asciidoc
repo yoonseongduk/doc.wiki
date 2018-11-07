@@ -1,5 +1,7 @@
 ## sekeleton project 만들기 
 
+# 01 default project (demo01)  
+
 ### 01 https://start.spring.io/ - web,jpa,h2
  ==> com.myproj / demo01
  ==> download: demo01.tar 
@@ -24,6 +26,8 @@ image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo04.png[�
 
 image::https://github.com/yoonseongduk/doc/blob/master/image/myproj_demo05.png[그림04]
 
+
+# 02 Custom.java CustomRepository.java (CRUD)
 
 
  
