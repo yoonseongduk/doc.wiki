@@ -12,3 +12,8 @@
 
    nmap.exe 설치후 실행시 error 발생 ( WARNING: Could not import all necessary Npcap functions ) 
    => 상기 error 는 무시해도 됨
+
+## netstat 
+
+   windows: netstat -aon -port tcp 
+   linix:   netstat -ntpl
