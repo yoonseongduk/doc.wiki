@@ -9,3 +9,14 @@
 
 
 ### 1. Docker 설치 in ubuntu
+
+참조URL: https://docs.docker.com/install/linux/docker-ce/ubuntu/
+
+o SET UP THE REPOSITORY 와 사전작업
+
+     apt-get update
+     apt-get install \
+         apt-transport-https \
+         ca-certificates \
+         curl \
+         software-properties-common
