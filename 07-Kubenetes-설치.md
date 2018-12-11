@@ -8,4 +8,4 @@
 참조URL: https://hiseon.me/2018/02/19/install-docker/
 
 
-### 1. Docker 설치 in UBUNUT
+### 1. Docker 설치 in ubuntu
