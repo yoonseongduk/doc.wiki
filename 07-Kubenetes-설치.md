@@ -1,14 +1,20 @@
 # Kubenetes 설치 
 
-참조URL: https://hiseon.me/2018/08/23/ubuntu-kubernetes-install/
+주의 : 반드시 swap disalbe 할것 !!!! 
+
+swapoff -a
+/etc/fstab  <== swap volume disalbe ... 
 
 
-## Docker 설치
+
+
+
+## 1 Docker 설치
 
 참조URL: https://hiseon.me/2018/02/19/install-docker/
 
 
-### 1. Docker 설치 in ubuntu
+### docker 설치 in ubuntu
 
 참조URL: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
@@ -44,7 +50,8 @@ o Add Docker repository
 o Install docker-ce
 
          apt-get update
-         apt-get install docker-ce
+         apt-get install docker-ce                         ## docker version 18.09 는 kubenetes install fail ##
+         apt-get install docker-ce=18.06.1~ce~3-0~ubuntu   ## kubenetes v1.13.1 ##
 
 
          o Install docker-ce special version 
@@ -76,3 +83,53 @@ o docker group 에 사용자 추가
 
  
          
+
+## 2 kubenetes 설치 
+
+참조URL: https://hiseon.me/2018/08/23/ubuntu-kubernetes-install/
+ 
+
+### kubenetes 설치 in ubuntu
+
+     사전작업 - apt key add and repository add
+
+     apt install apt-transport-https
+     curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
+
+     lsb_release -cs
+     add-apt-repository "deb http://apt.kubernetes.io/ kubernetes-$(lsb_release -cs) main"
+
+
+    kubenetes 설치
+
+    apt-get update
+    apt-get install kubelet kubeadm kubectl kubernetes-cni
+
+
+    master node 초기화 
+
+    url참조: https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network
+
+    o iptables enable ...
+    sysctl net.bridge.bridge-nf-call-iptables = 1
+
+    o Master node 초기화 
+    kubeadm init --pod-network-cidr=100.100.0.0/16 
+
+    [bootstraptoken] creating the "cluster-info" ConfigMap in the "kube-public" namespace
+    [addons] Applied essential addon: CoreDNS
+    [addons] Applied essential addon: kube-proxy
+    Your Kubernetes master has initialized successfully!
+    To start using your cluster, you need to run the following as a regular user:
+    mkdir -p $HOME/.kube
+    sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    sudo chown $(id -u):$(id -g) $HOME/.kube/config
+    You should now deploy a pod network to the cluster.
+    Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+    https://kubernetes.io/docs/concepts/cluster-administration/addons/
+    You can now join any number of machines by running the following on each node
+    as root:
+    kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash 
+    sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+
+root@ubuntu16kube01:~#
