@@ -91,7 +91,7 @@ o docker group 에 사용자 추가
 
 ### kubenetes 설치 in ubuntu
 
-     사전작업 - apt key add and repository add
+o  사전작업 - apt key add and repository add
 
      apt install apt-transport-https
      curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
@@ -100,13 +100,13 @@ o docker group 에 사용자 추가
      add-apt-repository "deb http://apt.kubernetes.io/ kubernetes-$(lsb_release -cs) main"
 
 
-    kubenetes 설치
+o kubenetes 설치
 
     apt-get update
     apt-get install kubelet kubeadm kubectl kubernetes-cni
 
 
-    master node 초기화 
+o master node 초기화 
 
     url참조: https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network
 
@@ -132,4 +132,9 @@ o docker group 에 사용자 추가
     kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash 
     sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
 
-root@ubuntu16kube01:~#
+
+o 이후작업
+
+    mkdir -p $HOME/.kube
+    sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    sudo chown $(id -u):$(id -g) $HOME/.kube/config
