@@ -39,3 +39,12 @@ o Add Docker repository
       
          cat sources.list | grep docker
          ==> deb [arch=amd64] https://download.docker.com/linux/ubuntu xenial stable
+
+
+o Install docker-ce
+
+         apt-get update
+         apt-get install docker-ce
+
+         apt-cache madison docker-ce
+         ==> docker-ce |  5:18.09.0~3-0~ubuntu-xenial | https://download.docker.com/linux/ubuntu xenial/stable amd64 Packages
