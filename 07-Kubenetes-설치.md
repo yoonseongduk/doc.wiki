@@ -56,3 +56,16 @@ o Install docker-ce
           ==> docker-ce | 18.03.1~ce-0~ubuntu   | https://download.docker.com/linux/ubuntu xenial/stable amd64 Packages
 
           apt-get install docker-ce=18.03.1~ce-0~ubuntu 
+
+
+o Verify that Docker CE is installed correctly by running the hello-world image
+
+          docker run hello-world
+
+          Unable to find image 'hello-world:latest' locally
+          latest: Pulling from library/hello-world
+          d1725b59e92d: Pull complete
+          Digest: sha256:0add3ace90ecb4adbf7777e9aacf18357296e799f81cabc9fde470971e499788
+          Status: Downloaded newer image for hello-world:latest
+          ....
+          
