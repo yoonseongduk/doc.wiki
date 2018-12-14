@@ -69,3 +69,10 @@ o Verify that Docker CE is installed correctly by running the hello-world image
           Status: Downloaded newer image for hello-world:latest
           ....
           
+
+o docker group 에 사용자 추가 
+
+         usermod -aG docker xadmop01 
+
+ 
+         
