@@ -20,3 +20,22 @@ o SET UP THE REPOSITORY 와 사전작업
          ca-certificates \
          curl \
          software-properties-common
+
+
+o Add Docker’s official GPG key:
+
+         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+         verify ... apt-key fingerprint 0EBFCD88
+        
+
+o Add Docker repository
+
+         lsb_release -cs
+         add-apt-repository \
+                "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+                $(lsb_release -cs) \
+                stable"
+      
+         cat sources.list | grep docker
+         ==> deb [arch=amd64] https://download.docker.com/linux/ubuntu xenial stable
