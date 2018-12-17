@@ -129,7 +129,7 @@ o master node 초기화
     https://kubernetes.io/docs/concepts/cluster-administration/addons/
     You can now join any number of machines by running the following on each node
     as root:
-    kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+    kubeadm join 192.168.200.177:6443 --token 6cbaed.ex4q68xrczvty28f --discovery-token-ca-cert-hash sha256:eb1b9175eaaaecf8639843bd0aceb6bd3af9e8ec862a346c166cdc8dc4551a90
 
 
 o 이후작업 step01
@@ -143,7 +143,7 @@ o 이후작업 step02
 
     export KUBECONFIG=/etc/kubernetes/admin.conf
     ## JOIN command ##
-    ## kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+    ## kubeadm join 192.168.200.177:6443 --token 6cbaed.ex4q68xrczvty28f --discovery-token-ca-cert-hash sha256:eb1b9175eaaaecf8639843bd0aceb6bd3af9e8ec862a346c166cdc8dc4551a90
 
     o Pod Network 추가 ( Calico / Canal /Cilium / **Flannel** / Kube-router / Romana / Weave Net / JuniperContrail )
     ## https://raw.githubusercontent.com/coreos/flannel/bc79dd1505b0c8681ece4de4c0d86c5cd2643275/Documentation/kube-flannel.yml
@@ -154,3 +154,69 @@ o 이후작업 step02
         serviceaccount/flannel created
         configmap/kube-flannel-cfg created
         daemonset.extensions/kube-flannel-ds created
+    
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/v0.10.0/Documentation/kube-flannel.yml
+    => Error 발생 
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+    => Fix ...OK ... 
+
+
+o 확인 step03 : kubectl get nodes
+
+    kubectl get nodes
+    ==> NAME             STATUS     ROLES    AGE     VERSION
+        ubuntu16kube01   NotReady   master   2d19h   v1.13.1
+
+    ==> STATUS:NotReady ... 
+
+
+o NotReady 해결방안 ...
+
+    kubectl get nodes
+    kubectl describe node ${node-name}
+    kubectl get pods --all-namespaces
+    ==> runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:docker: network plugin is not ready: cni config uninitialized
+   
+    ==> I was missing the loopback binary of CNI. Now everything is fine
+    fix => apt install golang-go
+        => vi /root/.bashrc 
+           export 
+           export 
+        => cd /root/go/src/github.com/containernetworking/plugins/
+        => ./build_linux.sh 
+        error: flannel.go:23:2: cannot find package "context" in any of: ..vendor/context (vendor tree)
+        fix -> cd /root
+               docker run -v /root/go:/opt/go -it --rm golang:1.7.5 /bin/bash 
+               [in_docker]
+               cd /opt/go/src/github.com/containernetworking/plugins
+               ./build_linux.sh
+        fix => OK...
+               cp /root/go/src/github.com/containernetworking/plugins/bin/* /opt/cni/bin/ 
+
+
+        error: /var/log/syslog 
+        [cni.go:203] Unable to update cni config: No networks found in /etc/cni/net.d
+        [kubelet.go:2192] Container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:docker: network plugin is not ready: cni config uninitialized
+
+
+        fix => ok
+        kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+
+        kubectl get nodes
+        ==> NAME             STATUS   ROLES    AGE    VERSION
+            ubuntu16kube01   Ready    master   124m   v1.13.1
+
+        kubectl get pods --all-namespaces 
+        ==> NAMESPACE     NAME                                     READY   STATUS    RESTARTS   AGE
+            kube-system   coredns-86c58d9df4-l8hrh                 1/1     Running   0          124m
+            kube-system   coredns-86c58d9df4-lkkvl                 1/1     Running   0          124m
+            kube-system   etcd-ubuntu16kube01                      1/1     Running   0          123m
+            kube-system   kube-apiserver-ubuntu16kube01            1/1     Running   0          123m
+            kube-system   kube-controller-manager-ubuntu16kube01   1/1     Running   0          123m
+            kube-system   kube-flannel-ds-amd64-pbqlt              1/1     Running   0          2m18s
+            kube-system   kube-flannel-ds-rl5nh                    1/1     Running   0          117s
+            kube-system   kube-proxy-skb7x                         1/1     Running   0          124m
+            kube-system   kube-scheduler-ubuntu16kube01            1/1     Running   0          123m
+
+
+ 
