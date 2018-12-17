@@ -1,4 +1,4 @@
-# Kubenetes 설치 
+# Kubenetes 설치 [MASTER node]
 
 주의 : 반드시 swap disalbe 할것 !!!! 
 
@@ -219,4 +219,11 @@ o NotReady 해결방안 ...
             kube-system   kube-scheduler-ubuntu16kube01            1/1     Running   0          123m
 
 
- 
+
+
+
+
+
+# Kubenetes 설치  [SLAVE node ]
+  
+ 위의 MASTER node 의 kubeadm init 전까지는 모두 동일함. 
