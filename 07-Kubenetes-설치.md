@@ -129,12 +129,29 @@ o master node 초기화
     https://kubernetes.io/docs/concepts/cluster-administration/addons/
     You can now join any number of machines by running the following on each node
     as root:
-    kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash 
-    sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+    kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
 
 
-o 이후작업
+o 이후작업 step01
 
     mkdir -p $HOME/.kube
     sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
     sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+
+o 이후작업 step02
+
+    export KUBECONFIG=/etc/kubernetes/admin.conf
+    ## JOIN command ##
+    ## kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash 
+ sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+
+    o Pod Network 추가 ( Calico / Canal /Cilium / **Flannel** / Kube-router / Romana / Weave Net / JuniperContrail )
+    ## https://raw.githubusercontent.com/coreos/flannel/bc79dd1505b0c8681ece4de4c0d86c5cd2643275/Documentation/kube-flannel.yml
+
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/v0.10.0/Documentation/kube-flannel.yml
+    ==> clusterrole.rbac.authorization.k8s.io/flannel created
+        clusterrolebinding.rbac.authorization.k8s.io/flannel created
+        serviceaccount/flannel created
+        configmap/kube-flannel-cfg created
+        daemonset.extensions/kube-flannel-ds created
