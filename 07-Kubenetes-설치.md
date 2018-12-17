@@ -143,8 +143,7 @@ o 이후작업 step02
 
     export KUBECONFIG=/etc/kubernetes/admin.conf
     ## JOIN command ##
-    ## kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash 
- sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
+    ## kubeadm join 192.168.200.177:6443 --token i1gu7b.v40cnx9to1oo3fb1 --discovery-token-ca-cert-hash sha256:e4d3d9daa791a220384a1a8c234518e1f49dc415ea9da69eefb237f499fdf963
 
     o Pod Network 추가 ( Calico / Canal /Cilium / **Flannel** / Kube-router / Romana / Weave Net / JuniperContrail )
     ## https://raw.githubusercontent.com/coreos/flannel/bc79dd1505b0c8681ece4de4c0d86c5cd2643275/Documentation/kube-flannel.yml
