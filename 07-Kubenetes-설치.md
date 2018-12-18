@@ -142,8 +142,17 @@ o 이후작업 step01
     sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
     sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
+    export KUBECONFIG=/etc/kubernetes/admin.conf
+
 
 o 이후작업 step02
+
+    o kubernetes 의 network은 반드시 다음중 하나를 선택하여야 한다.
+
+    o Pod Network 추가 ( Calico / Canal /Cilium / **Flannel** / Kube-router / Romana / Weave Net / JuniperContrail )
+    o TACO-openstack 에서는 Calico Pod-net 이 선택되었음.
+    o 여기서는 Flannel Pod-net을 선택함. ## 이유 없음 : sample 이 그렇게 되어있음 ##
+
 
     export KUBECONFIG=/etc/kubernetes/admin.conf
     ## JOIN command ##
@@ -184,8 +193,9 @@ o NotReady 해결방안 ...
     ==> I was missing the loopback binary of CNI. Now everything is fine
     fix => apt install golang-go
         => vi /root/.bashrc 
-           export 
-           export 
+           export GOPATH=${HOME}/go
+           export PATH=$PATH:${GOPATH}/bin
+
         => cd /root/go/src/github.com/containernetworking/plugins/
         => ./build_linux.sh 
         error: flannel.go:23:2: cannot find package "context" in any of: ..vendor/context (vendor tree)
@@ -285,6 +295,14 @@ o slave node 추가
     
     systemctl restart kubelet 
  
+
+o kubernetes 의 network은 반드시 다음중 하나를 선택하여야 한다.
+
+    o Pod Network 추가 ( Calico / Canal /Cilium / **Flannel** / Kube-router / Romana / Weave Net / JuniperContrail )
+    o TACO-openstack 에서는 Calico Pod-net 이 선택되었음.
+    o 여기서는 Flannel Pod-net을 선택함. ## 이유 없음 : sample 이 그렇게 되어있음 ##
+
+ 
     [flannel cni ... network]
     kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 
@@ -312,13 +330,14 @@ o node 확인
     kubectl proxy --accept-hosts='^*$'   & 
 
 
-## apache2 install
+## apache2 install  ... ssl enable, proxy enable ...
 
-   apt-get install apache2 
-   a2enmod ssl
-   a2enmod proxy
-   a2enmod proxy_html
-   a2enmod proxy_http
-   a2enmod rewrite
+    apt-get install apache2 
+    a2enmod ssl
+    a2enmod proxy
+    a2enmod proxy_html
+    a2enmod proxy_http
+    a2enmod rewrite
 
-
+    
+o     
