@@ -1,9 +1,11 @@
 # Kubenetes 설치 [MASTER node]
 
-주의 : 반드시 swap disalbe 할것 !!!! 
+     주의 : 반드시 swap disalbe 할것 !!!! 
 
-swapoff -a
-/etc/fstab  <== swap volume disalbe ... 
+     swapoff -a
+     /etc/fstab  <== swap volume disalbe ... 
+
+     reboot : shutdown -r now
 
 
 
@@ -43,7 +45,7 @@ o Add Docker repository
                 $(lsb_release -cs) \
                 stable"
       
-         cat sources.list | grep docker
+         cat /etc/apt/sources.list | grep docker
          ==> deb [arch=amd64] https://download.docker.com/linux/ubuntu xenial stable
 
 
@@ -99,6 +101,8 @@ o  사전작업 - apt key add and repository add
      lsb_release -cs
      add-apt-repository "deb http://apt.kubernetes.io/ kubernetes-$(lsb_release -cs) main"
 
+     grep -i kube /etc/apt/source.list 
+     ==> deb http://apt.kubernetes.io/ kubernetes-xenial main
 
 o kubenetes 설치
 
@@ -226,4 +230,95 @@ o NotReady 해결방안 ...
 
 # Kubenetes 설치  [SLAVE node ]
   
- 위의 MASTER node 의 kubeadm init 전까지는 모두 동일함. 
+    위의 MASTER node 의 kubeadm init 전까지는 모두 동일함. 
+
+    주의 : 반드시 swap disalbe 할것 !!!! 
+    swapoff -a
+    /etc/fstab  <== swap volume disalbe ... 
+
+
+
+
+
+## 1 Docker 설치
+
+참조URL: https://hiseon.me/2018/02/19/install-docker/
+
+
+### docker 설치 in ubuntu
+
+참조URL: https://docs.docker.com/install/linux/docker-ce/ubuntu/
+
+
+## 2 kubenetes 설치 
+
+참조URL: https://hiseon.me/2018/08/23/ubuntu-kubernetes-install/
+ 
+
+### kubenetes 설치 in ubuntu
+
+
+o slave node 추가 
+
+    /root/.bashrc ... add
+    export GOPATH=${HOME}/go
+    export PATH=$PATH:${GOPATH}/bin
+    export KUBECONFIG=/etc/kubernetes/admin.conf
+
+    source /root/.bashrc
+    scp xadmop01@192.168.200.177:/opt/cni/bin/* /opt/cni/bin/
+    
+    vi /etc/hosts
+    192.168.200.177 ubuntu16kube01
+    192.168.200.178 ubuntu16kube02
+
+    [kube01에서]
+    cd /etc
+    tar -cvf kubernetes.tar ./kubernetes/
+    [kube02에서]
+    scp xadmop01@192.168.200.177:/etc/kubernetes.tar /etc/kubernetes.tar
+    cd /etc; tar -xvf kubernetes.tar
+    cd /etc/kubernetes
+    grep -ri '200.177'
+    sed -i 's/200.177/200.178/g' /etc/kubernetes/manifests/etcd.yaml 
+    sed -i 's/200.177/200.178/g' /etc/kubernetes/manifests/kube-apiserver.yaml 
+    
+    systemctl restart kubelet 
+ 
+    [flannel cni ... network]
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+
+    kubeadm join 192.168.200.177:6443 --token 6cbaed.ex4q68xrczvty28f --discovery-token-ca-cert-hash sha256:eb1b9175eaaaecf8639843bd0aceb6bd3af9e8ec862a346c166cdc8dc4551a90
+
+
+
+o node 확인 
+
+    kubectl get nodes
+
+
+
+# WEB UI (Dashboard)
+
+    https://raw.githubusercontent.com/kubernetes/dashboard/master/src/deploy/recommended/kubernetes-dashboard.yaml
+    
+    kubectl get pods --all-namespaces
+    ==> kube-system   kubernetes-dashboard-79ff88449c-xxs8b    1/1     Running
+
+    kubectl get service -n kube-system 
+    ==> kubernetes-dashboard   ClusterIP   10.108.10.172   <none>        443/TCP
+
+
+    kubectl proxy --accept-hosts='^*$'   & 
+
+
+## apache2 install
+
+   apt-get install apache2 
+   a2enmod ssl
+   a2enmod proxy
+   a2enmod proxy_html
+   a2enmod proxy_http
+   a2enmod rewrite
+
+
