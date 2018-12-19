@@ -314,6 +314,11 @@ o node 확인
 
     kubectl get nodes
 
+    NAME             STATUS   ROLES    AGE     VERSION
+    ubuntu16kube01   Ready    master   2d15h   v1.13.1
+    ubuntu16kube02   Ready    <none>   2d12h   v1.13.1
+
+
 
 
 # WEB UI (Dashboard)
