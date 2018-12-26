@@ -335,6 +335,8 @@ o node 확인
     kubectl proxy --accept-hosts='^*$'   & 
 
 
+
+
 ## apache2 install  ... ssl enable, proxy enable ...
 
     apt-get install apache2 
