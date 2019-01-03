@@ -22,7 +22,7 @@ CLI examples
 
  step5) git add  initial/ 
 
- step501) initial/ 내에 file 을 추가하거나 update 한경우에도 
+ step5-1) initial/ 내에 file 을 추가하거나 update 한경우 ## GIT update ##
         git add initial/
 
  step6) git commit -m 'commit commant' 
