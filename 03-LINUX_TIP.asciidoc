@@ -22,6 +22,9 @@ CLI examples
 
  step5) git add  initial/ 
 
+ step501) initial/ 내에 file 을 추가하거나 update 한경우에도 
+        git add initial/
+
  step6) git commit -m 'commit commant' 
         git config --global user.name 'yoonseongduk'
         git config --global user.mail 'yoonseongduk@gmail.com'
