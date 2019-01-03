@@ -2,13 +2,13 @@
 
 CLI examples
 
- $ curl ifconfig.co => 221.141.145.2
- $ http -b ifconfig.co => 221.141.145.2
- $ wget -qO- ifconfig.co => 221.141.145.2
+    $ curl ifconfig.co => 221.141.145.2
+    $ http -b ifconfig.co => 221.141.145.2
+    $ wget -qO- ifconfig.co => 221.141.145.2
 
 
 ## github-mywiki search 
- o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
+    o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
 
 
 ## github new project 만들기 ##
@@ -37,43 +37,43 @@ CLI examples
 
 ## GPT  
 
-   GPT = GUID Partition Table (2TB 이상의 file)
-   Boot-volume 이 GPT 이면 UEFI mode 로 boot-mode 를 변경하여야 한다. 
-   GUID - Globally Unique IDentifier
-   UUID - Universally Unique IDentifier (서로 동의어로 간주함 GUID = UUID )
+    GPT = GUID Partition Table (2TB 이상의 file)
+    Boot-volume 이 GPT 이면 UEFI mode 로 boot-mode 를 변경하여야 한다. 
+    GUID - Globally Unique IDentifier
+    UUID - Universally Unique IDentifier (서로 동의어로 간주함 GUID = UUID )
 
-   MBR : GPT = fdisk : gdisk 
+    MBR : GPT = fdisk : gdisk 
 
 ### GPT partition 생성 
 
-   # parted /dev/sdb
-   # print
-   => Partition Table: msdos
-   # mklabel gpt 
-   # print 
-   => Partition Table: gpt  
-   # quit
+    # parted /dev/sdb
+    # print
+      => Partition Table: msdos
+    # mklabel gpt 
+    # print 
+      => Partition Table: gpt  
+    # quit
 
-   # fdisk -l /dev/sdb  
-   => WARNING: GPT (GUID Partition Table) detected on '/dev/sdb' ! The util fdisk doesn't support GPT, Use GNU parted ..
-   => WARNING: fdisk GPT support is currently new, and therefore in an experimental phase. Use at your own discretion.; Welcome to fdisk (util-linux 2.23.2).
+    # fdisk -l /dev/sdb  
+     => WARNING: GPT (GUID Partition Table) detected on '/dev/sdb' ! The util fdisk doesn't support GPT, Use GNU parted ..
+     => WARNING: fdisk GPT support is currently new, and therefore in an experimental phase. Use at your own discretion.; Welcome to fdisk (util-linux 2.23.2).
 
 ### dd command 
 
 zero copy 1GB 
 
-  dd if=/dev/zero of=/app_data/testfile.txt bs=4096K count=256     ## 1 GB ##
-  dd if=/dev/zero of=/app_data/testfile.txt bs=1025K count=1024    ## 1 GB ##
+    dd if=/dev/zero of=/app_data/testfile.txt bs=4096K count=256     ## 1 GB ##
+    dd if=/dev/zero of=/app_data/testfile.txt bs=1025K count=1024    ## 1 GB ##
 
 
 ascii < -- > ebcdic convert
 
-  dd if=textfile.ebcdic of=textfile.ascii conv=ascii  ## from EBCDIC to ASCII ##
-  dd if=textfile.ascii of=textfile.ebcdic conv=ebcdic ## from ASCII to EBCDIC ##
+    dd if=textfile.ebcdic of=textfile.ascii conv=ascii  ## from EBCDIC to ASCII ##
+    dd if=textfile.ascii of=textfile.ebcdic conv=ebcdic ## from ASCII to EBCDIC ##
 
 
 upper case < -- > lower case
 
-  dd if=~/file10 of=~/file20 conv=ucase  ## upper case ##
-  dd if=~/file20 of=~/file30 conv=lcase  ## lower case ## 
+    dd if=~/file10 of=~/file20 conv=ucase  ## upper case ##
+    dd if=~/file20 of=~/file30 conv=lcase  ## lower case ## 
     
