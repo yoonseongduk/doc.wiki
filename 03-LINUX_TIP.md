@@ -25,6 +25,7 @@ CLI examples
     
     step5-1) initial/ 내에 file 을 추가하거나 update 한경우 ## GIT update ##
            git add initial/
+           git status          ## git add 된 결과 확인 ##
     
     step6) git commit -m 'commit commant' 
            git config --global user.name  'yoonseongduk'
