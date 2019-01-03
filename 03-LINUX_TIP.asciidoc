@@ -12,47 +12,27 @@ CLI examples
 
 
 ## github new project 만들기 ##
- step1) echo '# SCRIPT - README.md 에 등록할 내용' >> README.md
 
- step2) git init
-
- step3) git add README.md
-
- step4) cp -arp ../shell/initial/ .
-
- step5) git add  initial/ 
-
- step5-1) initial/ 내에 file 을 추가하거나 update 한경우 ## GIT update ##
-        git add initial/
-
- step6) git commit -m 'commit commant' 
-        git config --global user.name  'yoonseongduk'
-        git config --global user.email 'yoonseongduk@gmail.com'
-
- step7) git push -u origin master
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
- a
+    step1) echo '# SCRIPT - README.md 에 등록할 내용' >> README.md
+    
+    step2) git init
+     
+    step3) git add README.md
+    
+    step4) cp -arp ../shell/initial/ .
+    
+    step5) git add  initial/ 
+    
+    step5-1) initial/ 내에 file 을 추가하거나 update 한경우 ## GIT update ##
+           git add initial/
+    
+    step6) git commit -m 'commit commant' 
+           git config --global user.name  'yoonseongduk'
+           git config --global user.email 'yoonseongduk@gmail.com'
+   
+    step7) git push -u origin master
+           a
+           a
 
 
 ## GPT  
