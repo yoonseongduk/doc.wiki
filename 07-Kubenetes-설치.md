@@ -32,7 +32,9 @@ o SET UP THE REPOSITORY 와 사전작업
 
 o Add Docker’s official GPG key:
 
-         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
+         or
+         curl -fsSL https://download.docker.com/linux/debian/gpg | apt-key add -
 
          verify ... apt-key fingerprint 0EBFCD88
         
