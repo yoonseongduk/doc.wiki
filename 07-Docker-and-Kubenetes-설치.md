@@ -1,4 +1,4 @@
-# Kubenetes 설치 [MASTER node]
+# Docker and Kubenetes 설치 [MASTER node]
 
      주의 : 반드시 swap disalbe 할것 !!!! 
 
