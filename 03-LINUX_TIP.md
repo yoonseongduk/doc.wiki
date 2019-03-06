@@ -7,6 +7,14 @@ CLI examples
     $ wget -qO- ifconfig.co => 221.141.145.2
 
 
+## MY default IP address get
+
+    ip route get 8.8.8.8 
+    ==> 8.8.8.8 via 192.168.200.1 dev ens18  src 192.168.200.163
+
+    ip route get 8.8.8.8 | awk '/8.8.8.8/ {print $7}'
+    ==> 192.168.200.163
+
 ## github-mywiki search 
     o https://github.com/yoonseongduk/doc/search?q=curl&type=Wikis
 
