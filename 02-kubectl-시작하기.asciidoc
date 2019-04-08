@@ -13,6 +13,9 @@
  =>  kubectl get service -n default ## myweb service 확인 ##
  =>  kubectl exec -it myweb-999d5fcbc-mqfrd /bin/bash ## myweb docker connect ## 
 
+ ## delete ##
+ =>  kubectl delete service myweb-xxx-xxxx -n default ## myweb service delete ##
+ =>  kubectl delete deploy  myweb-1        -n default ## myweb deploy delete, pod 까지 delete 됨... ##
 
 03) get pod,deploy,service > yaml 
 
