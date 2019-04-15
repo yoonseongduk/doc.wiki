@@ -1,3 +1,5 @@
+# UBUNTU 
+  
     # This file describes the network interfaces available on your system
     # and how to activate them. For more information, see interfaces(5).
     
@@ -29,3 +31,6 @@
             post-up ip rule add from 192.168.201.163/32 table 201
             post-up ip rule add to 192.168.201.163/32 table 201
     
+
+
+# CENTOS
