@@ -349,4 +349,29 @@ o node 확인
     a2enmod rewrite
 
     
-o     
+## /etc/apache2/sites-enabled/ssl.conf 
+
+    <VirtualHost *:443>
+      ServerName  kube01
+
+      SSLEngine on
+      ###SSLCertificateKeyFile /etc/ssl/hiseon.me/hiseon_me.key
+      ###SSLCertificateFile /etc/ssl/hiseon.me/hiseon_me.crt
+      ###SSLCACertificateFile /etc/ssl/hiseon.me/hiseon_me.ca-bundle
+      SSLCertificateFile      /etc/ssl/certs/ssl-cert-snakeoil.pem
+      SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
+    
+      ProxyPreserveHost On
+      ProxyRequests Off
+    
+      ProxyPass / http://127.0.0.1:8001/
+      ProxyPassReverse / http://127.0.0.1:8001/
+    
+      <Directory />
+        AllowOverride All
+        Options All
+        Require all granted
+      </Directory>
+    </VirtualHost>
+   
+
