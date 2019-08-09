@@ -124,3 +124,10 @@
     # sudo yum localinstall --nogpgcheck http://repo.webtatic.com/yum/el7/webtatic-release.rpm
     # sudo yum localinstall --nogpgcheck http://repo.webtatic.com/yum/el6/webtatic-release.rpm
     
+
+    ###     ### rpmforge-release ##
+    # wget http://server.opendocs.co.kr/RPM-GPG-KEY.rpmforge.txt
+    # rpm --import http://server.opendocs.co.kr/RPM-GPG-KEY.rpmforge.txt
+    # wget http://server.opendocs.co.kr/rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
+    # rpm -K rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm  ## verify ##
+    # yum install ./rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
