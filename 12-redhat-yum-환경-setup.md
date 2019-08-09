@@ -99,7 +99,8 @@
 
     ### === 6. GhettoForge Repository === ###
     ---------------- CentOS/RHEL 8 ---------------- 
-    #not# rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el8.noarch.rpm
+    # rpm --import http://mirror.ghettoforge.org/distributions/gf/RPM-GPG-KEY-gf.el7
+    # ok# rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el7.noarch.rpm
     ---------------- CentOS/RHEL 7 ---------------- 
     # rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el7.noarch.rpm
     ---------------- CentOS/RHEL 6 ----------------
