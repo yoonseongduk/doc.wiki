@@ -103,7 +103,7 @@
     # rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el6.noarch.rpm
 
     ### === 7. Psychotic Ninja Repository === ###
-    ---------------- CentOS/RHEL 6,7 ----------------
+    ---------------- CentOS/RHEL 6,7 yet:8 ----------------
     # rpm --import http://wiki.psychotic.ninja/RPM-GPG-KEY-psychotic
     # rpm -ivh http://packages.psychotic.ninja/6/base/i386/RPMS/psychotic-release-1.0.0-1.el6.psychotic.noarch.rpm 
 
