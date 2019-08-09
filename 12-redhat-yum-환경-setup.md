@@ -31,6 +31,7 @@
     enabled=0  ## subscription check skip ##
     
     ### dnf ##
+    dnf clean all
     dnf repolist
     subscription-manager config --rhsm.auto_enable_yum_plugins=0 ##
 
@@ -126,8 +127,4 @@
     
 
     ###     ### rpmforge-release ##
-    # wget http://server.opendocs.co.kr/RPM-GPG-KEY.rpmforge.txt
-    # rpm --import http://server.opendocs.co.kr/RPM-GPG-KEY.rpmforge.txt
-    # wget http://server.opendocs.co.kr/rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
-    # rpm -K rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm  ## verify ##
-    # yum install ./rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
+
