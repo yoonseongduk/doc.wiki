@@ -29,15 +29,24 @@
     ## /etc/yum/pluginconf.d/subscription-manager.conf
     [main]
     enabled=0  ## subscription check skip ##
-
+    
     ### dnf ##
     dnf repolist
+    subscription-manager config --rhsm.auto_enable_yum_plugins=0 ##
 
+    ### 참조 :https://dl.fedoraproject.org/pub/epel/ ###
+    ### === 1. EPEL Repository === ###
+    #err# yum install epel-release  ## v8 not actived yet : 2019.08.09 ##
+    #err# subscription-manager repos --enable "rhel-*-optional-rpms" --enable "rhel-*-extras-rpms"
+
+    ### === 2. REMI Repository === ###
     ---------------- CentOS/RHEL 8 ---------------- 
-    # yum install epel-release
-    # wget https://rpms.remirepo.net/enterprise/remi-release-8.rpm
-    # rpm -Uvh remi-release-8.rpm
-    # subscription-manager repos --enable=rhel-8-server-optional-rpms  [On RHEL only]
+    #err# yum install epel-release
+    # ok# wget https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+    # ok# rpm -Uvh remi-release-8.rpm
+    #err# subscription-manager repos --enable=rhel-8-server-optional-rpms  [On RHEL only]
+    #err# => epel v8 dependency #
+    # subscription-manager repos --list
     ---------------- CentOS/RHEL 7 ---------------- 
     # yum install epel-release
     # wget https://rpms.remirepo.net/enterprise/remi-release-7.rpm
@@ -49,9 +58,10 @@
     # rpm -Uvh remi-release-6.rpm
     # rhn-channel --add --channel=rhel-$(uname -i)-server-optional-6   [On RHEL only]
 
-    ### For CentOS/RHEL 8 ###
+    ### === 3. RPMFusion Repository === ###
+      ---------------- CentOS/RHEL 8 ---------------- 
     # yum install epel-release
-    # yum localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-8.noarch.rpm
+    #yet# yum localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-8.noarch.rpm
     # yum localinstall --nogpgcheck https://download1.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-8.noarch.rpm
       ---------------- CentOS/RHEL 7 ---------------- 
     # yum install epel-release
@@ -62,16 +72,21 @@
     # yum localinstall --nogpgcheck https://download1.rpmfusion.org/free/el/rpmfusion-free-release-6.noarch.rpm 
     # yum localinstall --nogpgcheck https://download1.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-6.noarch.rpm  
     
-    ### For CentOS/RHEL 7 ###
-    # sudo yum localinstall --nogpgcheck http://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm
-    
-    
-    ### For CentOS/RHEL 7 ###
-    # sudo yum localinstall --nogpgcheck http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
-    
+    ### === 4. ELRepo Repository === ###
+    ### For CentOS/RHEL 8 ###
+    # ok# rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+    # ok# rpm -Uvh https://www.elrepo.org/elrepo-release-8.0-2.el8.elrepo.noarch.rpm
     ---------------- CentOS/RHEL 7 ---------------- 
+    # rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+    # rpm -Uvh https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+    ---------------- CentOS/RHEL 6 ----------------
+    # rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+    # rpm -Uvh https://www.elrepo.org/elrepo-release-6-8.el6.elrepo.noarch.rpm    
+
+    ### === 5. NUX-dextop Repository === ###
+    ---------------- CentOS/RHEL 8 ---------------- 
     # yum -y install epel-release
-    # rpm -Uvh http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
+    #yet# rpm -Uvh http://li.nux.ro/download/nux/dextop/el8/x86_64/nux-dextop-release-0-5.el8.nux.noarch.rpm
     ---------------- CentOS/RHEL 7 ---------------- 
     # yum -y install epel-release
     # rpm -Uvh http://li.nux.ro/download/nux/dextop/el7/x86_64/nux-dextop-release-0-5.el7.nux.noarch.rpm
@@ -79,17 +94,33 @@
     # yum -y install epel-release 
     # rpm -Uvh http://li.nux.ro/download/nux/dextop/el6/x86_64/nux-dextop-release-0-2.el6.nux.noarch.rpm
 
-    
-    ### For CentOS/RHEL 7 ###
-    # rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-    # rpm -Uvh https://www.elrepo.org/elrepo-release-8.0-0.el8.elrepo.noarch.rpm
+    ### === 6. GhettoForge Repository === ###
+    ---------------- CentOS/RHEL 8 ---------------- 
+    #yet# rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el8.noarch.rpm
     ---------------- CentOS/RHEL 7 ---------------- 
-    # rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-    # rpm -Uvh https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+    # rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el7.noarch.rpm
     ---------------- CentOS/RHEL 6 ----------------
-    # rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-    # rpm -Uvh https://www.elrepo.org/elrepo-release-6-8.el6.elrepo.noarch.rpm    
-    
+    # rpm -Uvh http://mirror.ghettoforge.org/distributions/gf/gf-release-latest.gf.el6.noarch.rpm
+
+    ### === 7. Psychotic Ninja Repository === ###
+    ---------------- CentOS/RHEL 6,7 ----------------
+    # rpm --import http://wiki.psychotic.ninja/RPM-GPG-KEY-psychotic
+    # rpm -ivh http://packages.psychotic.ninja/6/base/i386/RPMS/psychotic-release-1.0.0-1.el6.psychotic.noarch.rpm 
+
+    ### === 8. IUS Community Repository === ###
+    ---------------- CentOS/RHEL 8 ---------------- 
+    # yum -y install epel-release
+    #yet# rpm -Uvh https://centos8.iuscommunity.org/ius-release.rpm
+    ---------------- CentOS/RHEL 7 ---------------- 
+    # yum -y install epel-release
+    # rpm -Uvh https://centos7.iuscommunity.org/ius-release.rpm
+    ---------------- CentOS/RHEL 6 ---------------- 
+    # yum -y install epel-release
+    # rpm -Uvh  https://centos6.iuscommunity.org/ius-release.rpm
+
+   
     ### For CentOS/RHEL 7 ###
+    #yet# sudo yum localinstall --nogpgcheck http://repo.webtatic.com/yum/el8/webtatic-release.rpm
     # sudo yum localinstall --nogpgcheck http://repo.webtatic.com/yum/el7/webtatic-release.rpm
+    # sudo yum localinstall --nogpgcheck http://repo.webtatic.com/yum/el6/webtatic-release.rpm
     
